@@ -29,7 +29,6 @@ def compute_loss_with_mix(
     intent_ce = nn.CrossEntropyLoss()
     slot_ce   = nn.CrossEntropyLoss(ignore_index=-100)
 
-    # ── Baseline bilingual forward (EN + UR) ─────────────────
     en_intent_logits, en_slot_logits = model(en_ids, en_mask)
     ur_intent_logits, _              = model(ur_ids, ur_mask)
 
@@ -47,7 +46,6 @@ def compute_loss_with_mix(
 
     l_baseline = l_intent + l_slot + alpha * l_cons
 
-    # ── Code-mixed forward ────────────────────────────────────
     mix_intent_logits, mix_slot_logits = model(mix_ids, mix_mask)
 
     l_mix_intent = intent_ce(mix_intent_logits, intent_labels)
